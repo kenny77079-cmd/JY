@@ -63,16 +63,16 @@ html,body{width:100%;height:100%;background:#0b0907;overflow:hidden;font-family:
 .hc.sel{border-color:#ffd56b;box-shadow:0 0 12px #ffcf5a}
 /* 佈陣 */
 #fgrid{position:absolute;top:64px;left:20px;width:620px;display:grid;grid-template-columns:repeat(6,96px);gap:6px}
-#form{position:absolute;top:64px;left:660px;width:600px;height:300px;border:2px solid #6b5233;border-radius:10px;background:#1c140dcc}
-#form .lab{position:absolute;top:10px;font-size:16px;color:#cdb98f;width:130px;text-align:center}
-.slot{position:absolute;top:44px;width:130px;height:170px;border:2px dashed #7a6040;border-radius:8px;overflow:hidden;cursor:pointer;background:#0004}
+#form{position:absolute;top:64px;left:660px;width:600px;height:368px;border:2px solid #6b5233;border-radius:10px;background:#1c140dcc}
+#form .lab{position:absolute;top:6px;font-size:16px;color:#cdb98f;width:104px;text-align:center}
+.slot{position:absolute;width:104px;height:124px;border:2px dashed #7a6040;border-radius:8px;overflow:hidden;cursor:pointer;background:#0004}
 .slot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .slot .nm{position:absolute;left:0;right:0;bottom:0;background:#000c;font-size:13px;text-align:center;padding:2px}
 .slot.empty::after{content:'＋';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;color:#7a6040}
 .slot.cur{border:2px solid #ffd56b;box-shadow:0 0 12px #ffcf5a}
-#form .note{position:absolute;left:14px;right:14px;bottom:10px;font-size:14px;color:#e9cf8a;line-height:1.4}
+#form .note{position:absolute;left:14px;right:14px;bottom:8px;font-size:13.5px;color:#e9cf8a;line-height:1.35}
 #fdetail,#cdetail{position:absolute;border:2px solid #6b5233;border-radius:10px;background:#1c140dcc;padding:10px 14px;display:flex;gap:12px}
-#fdetail{top:374px;left:660px;width:600px;height:262px}
+#fdetail{top:440px;left:660px;width:600px;height:212px;overflow:hidden}#fdetail img{height:190px!important;width:142px!important}
 #fdetail img,#cdetail img{width:150px;height:200px;object-fit:cover;object-position:top;border-radius:6px;flex:none}
 .dn{font-size:21px}.dt{font-size:14px;color:#cdb98f;margin:2px 0 6px}.cl{font-size:14px;line-height:1.5}.cl i{color:#ffd77a;font-style:normal}.cl em{color:#9fe0ff;font-style:normal}
 #formation .bar{position:absolute;left:20px;right:20px;bottom:12px;display:flex;align-items:center;gap:14px}
@@ -159,7 +159,7 @@ html,body{width:100%;height:100%;background:#0b0907;overflow:hidden;font-family:
 <div id="wrap"><div id="stage">
   <div id="title" class="scr on"><div class="shade"></div><h1>神域之門</h1><h2>江湖篇</h2>
     <div class="btn go" onclick="go('home')">踏入江湖</div><div class="btn sm dark fs" onclick="fullScr()">全螢幕</div><div class="btn sm dark ins" onclick="installApp()">安裝到桌面</div>
-    <div class="note">三人上陣・前中後三排・雙方輪流出手｜試玩版 v0.3（第 2～10 關敵人美術尚未完成，暫以第 1 關敵人調色代替）</div></div>
+    <div class="note">四人上陣・前中後三排各兩格・雙方輪流出手｜試玩版 v0.4（第 2～10 關敵人美術尚未完成，暫以第 1 關敵人調色代替）</div></div>
   <div id="home" class="scr"><div class="shade"></div>
     <div class="hdr"><span class="sp"></span><span class="silver" id="sv1"></span></div>
     <h1>江湖篇</h1>
@@ -257,7 +257,7 @@ const SKILL={
 };
 const ULTD={archer:'箭雨覆蓋敵方全體（2.2 倍）',mage:'術法轟擊敵方全體（2.4 倍）',assassin:'對敵方生命最低者致命一擊（5 倍），擊殺後再補全體 0.8 倍',tank:'重擊敵方全體（1.6 倍），並為我方全體加上大護體',support:'回復我方全體大量生命（攻擊 ×2.5），並清除虛弱'};
 const ROWN=['前排','中排','後排'];
-const HX=[440,275,110],EX=[860,1020,1180],LY=[360,540],HY=470;
+const HX=[450,290,130],EX=[850,1010,1170],LY=[365,545],HY=455;
 const ROWDEF=[.85,1,1.1];
 const STARM=s=>1+.15*(s-1),PM=s=>1+.25*(s-1);
 const CHS=[
@@ -280,7 +280,7 @@ const WAVES=[
  [[2,0,0],[0,0,1],[3,1,.5],[1,2,0],[1,2,1],[0,1,0]],
  [[0,0,0],[0,0,1],[4,1,.5],[1,2,.5]],
 ];
-const CHSCALE=c=>.8+.33*c;  // c=0..9
+const CHSCALE=c=>.95+.4*c;  // c=0..9
 /* ================= 工具 ================= */
 const $=id=>document.getElementById(id);
 let SPEED=1,AUTO=false;
@@ -294,8 +294,8 @@ const stars=s=>`<span class="stars">${'★'.repeat(s)}<s>${'★'.repeat(5-s)}</s
 /* ================= 存檔 ================= */
 const KEY='jianghu_save_v1';
 let SV=null;
-function newSave(){return{silver:1000,owned:{rookie:{star:1,dup:0},embla:{star:1,dup:0},skadiN:{star:1,dup:0}},clear:[],form:['rookie','skadiN','embla']}}
-function load(){try{SV=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!SV||!SV.owned)SV=newSave()}
+function newSave(){return{silver:1000,owned:{rookie:{star:1,dup:0},embla:{star:1,dup:0},skadiN:{star:1,dup:0},bragi:{star:1,dup:0}},clear:[],form:['rookie',null,'skadiN','embla',null,'bragi']}}
+function load(){try{SV=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!SV||!SV.owned)SV=newSave();if(!SV.form||SV.form.length!==6){const o=(SV.form||[]).filter(Boolean);SV.form=[o[0]||null,null,o[1]||null,null,o[2]||null,null]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}}
 window.resetSave=()=>{if($('home').dataset.c!=='1'){$('home').dataset.c='1';toast('再按一次確定清除存檔');setTimeout(()=>$('home').dataset.c='',2500);return}SV=newSave();save();toast('已重新開始');go('home')};
 load();
@@ -314,13 +314,13 @@ let cur=0;
 function renderForm(){SV.form=SV.form.map(id=>id&&SV.owned[id]?id:null);
   $('fTitle').textContent=`佈陣・第 ${CH+1} 關 ${CHS[CH].n}`;
   $('fgrid').innerHTML=HEROES.map(h=>{const o=SV.owned[h[0]];return`<div class="hc${o?'':' lock'}${SV.form.includes(h[0])?' used':''}" data-id="${h[0]}"><img src="${A.hero[h[0]].art}"><div class="rr" style="color:${RCOL[h[3]]}">${h[3]}</div>${o?`<div class="st">${'★'.repeat(o.star)}</div>`:''}<div class="nm">${o?h[1]+'・'+h[2]:'未入門'}<br><small style="color:#cdb">${ARCH[h[4]]}</small></div></div>`}).join('');
-  const SX=[430,250,70];
+  const SX=[440,260,80],SY=[40,170];
   $('form').innerHTML=[0,1,2].map(k=>`<div class="lab" style="left:${SX[k]}px">${ROWN[k]}</div>`).join('')+
-    SV.form.map((id,k)=>`<div class="slot${id?'':' empty'}${k===cur?' cur':''}" data-k="${k}" style="left:${SX[k]}px">${id?`<img src="${A.hero[id].art}"><div class="nm">${HEROES[HI[id]][2]} ${'★'.repeat(SV.owned[id].star)}</div>`:''}</div>`).join('')+
+    SV.form.map((id,k)=>`<div class="slot${id?'':' empty'}${k===cur?' cur':''}" data-k="${k}" style="left:${SX[k>>1]}px;top:${SY[k&1]}px">${id?`<img src="${A.hero[id].art}"><div class="nm">${HEROES[HI[id]][2]} ${'★'.repeat(SV.owned[id].star)}</div>`:''}</div>`).join('')+
     `<div style="position:absolute;right:14px;top:100px;font-size:36px;color:#c9a24f88">➜</div><div class="note" id="synTxt"></div>`;
-  document.querySelectorAll('#fgrid .hc').forEach(e=>e.onclick=()=>{if(lpUsed){lpUsed=false;return}const id=e.dataset.id;detailF(id);if(!SV.owned[id]){toast('尚未入門，去「拜師入門」收這位俠客');return}if(SV.form.includes(id))return;SV.form[cur]=id;const k=SV.form.indexOf(null);if(k>=0)cur=k;save();renderForm()});
+  document.querySelectorAll('#fgrid .hc').forEach(e=>e.onclick=()=>{if(lpUsed){lpUsed=false;return}const id=e.dataset.id;detailF(id);if(!SV.owned[id]){toast('尚未入門，去「拜師入門」收這位俠客');return}if(SV.form.includes(id))return;if(!SV.form[cur]&&SV.form.filter(Boolean).length>=4){toast('最多上陣 4 位，先點一個格子把人換下來');return}SV.form[cur]=id;const k=SV.form.indexOf(null);if(k>=0&&SV.form.filter(Boolean).length<4)cur=k;save();renderForm()});
   document.querySelectorAll('.slot').forEach(e=>e.onclick=()=>{if(lpUsed){lpUsed=false;return}const k=+e.dataset.k;if(SV.form[k]&&k===cur)SV.form[k]=null;cur=k;if(SV.form[k])detailF(SV.form[k]);save();renderForm()});
-  const s=synergy(SV.form.filter(Boolean));$('synTxt').innerHTML='羈絆：'+(s.txt.length?s.txt.join('｜'):'兩位以上「門」攻擊 +10%｜「宗」「門」同隊 開場能量 +30｜三位勢力類型都不同 生命 +10%');
+  const s=synergy(SV.form.filter(Boolean));$('synTxt').innerHTML='羈絆：'+(s.txt.length?s.txt.join('｜'):'兩位以上「門」攻擊 +10%｜「宗」「門」同隊 開場能量 +30｜「門」「宗」與其他勢力都有 生命 +10%')+`<br>已上陣 ${SV.form.filter(Boolean).length}/4（共 6 格，前中後三排、每排兩格）`;
   $('goBtn').classList.toggle('dis',!SV.form.some(Boolean));
   if(!$('fdetail').innerHTML)detailF(SV.form.find(Boolean)||'rookie')}
 function heroBlock(id){const i=HI[id],h=HEROES[i],o=SV.owned[id],s=o?o.star:1,[hp,atk]=heroStats(id),P=PASSIVE[id],S=SKILL[h[4]];
@@ -328,12 +328,12 @@ function heroBlock(id){const i=HI[id],h=HEROES[i],o=SV.owned[id],s=o?o.star:1,[h
   <div class="cl"><em>專屬特技【${P.n}】</em>${P.d(PM(s))}<br><i>【${h[5][0]}】</i>${h[4]==='tank'||h[4]==='assassin'?'近身攻擊敵方最前排':'攻擊敵方前中排生命最低者'}<br><i>【${h[5][1]}】</i>${S[0]}<br><i>【${h[5][2]}】</i>${S[1]}<br><i>奧義【${h[5][3]}】</i>${ULTD[h[4]]}</div>`}
 function detailF(id){$('fdetail').innerHTML=`<img src="${A.hero[id].art}"><div>${heroBlock(id)}</div>`}
 window.autoForm=function(){const own=Object.keys(SV.owned);const rank=id=>({tank:0,assassin:1,mage:2,archer:3,support:4})[HEROES[HI[id]][4]];
-  const pw=id=>heroStats(id)[0]*.3+heroStats(id)[1]*3;const best=own.sort((a,b)=>pw(b)-pw(a)).slice(0,3).sort((a,b)=>rank(a)-rank(b));SV.form=[best[0]||null,best[1]||null,best[2]||null];cur=0;save();renderForm()};
+  const pw=id=>heroStats(id)[0]*.3+heroStats(id)[1]*3;const best=own.sort((a,b)=>pw(b)-pw(a)).slice(0,4).sort((a,b)=>rank(a)-rank(b));const want={tank:[0,1,2],assassin:[0,1,2],mage:[1,2,0],archer:[2,1,0],support:[2,1,0]};SV.form=[null,null,null,null,null,null];best.forEach(id=>{for(const r of want[HEROES[HI[id]][4]]){const k=SV.form[r*2]===null?r*2:SV.form[r*2+1]===null?r*2+1:-1;if(k>=0){SV.form[k]=id;return}}});cur=0;save();renderForm()};
 function synergy(ids){const ks=ids.map(id=>{const f=HEROES[HI[id]][1].slice(-1);return f==='門'?'門':f==='宗'?'宗':'other'});const n=k=>ks.filter(x=>x===k).length;
   const r={atk:0,en:0,hp:0,txt:[]};
   if(n('門')>=2){r.atk=.1;r.txt.push('兩位「門」：攻擊 +10%')}
   if(n('門')>=1&&n('宗')>=1){r.en=30;r.txt.push('「宗」「門」同隊：開場能量 +30')}
-  if(ids.length===3&&new Set(ks).size===3){r.hp=.1;r.txt.push('三種勢力：生命 +10%')}
+  if(new Set(ks).size===3){r.hp=.1;r.txt.push('三種勢力都有：生命 +10%')}
   return r}
 /* ================= 拜師 ================= */
 const RATE=[['N',.38],['R',.3],['SR',.19],['SSR',.1],['UR',.03]];
@@ -360,7 +360,7 @@ window.cPick=id=>{cSel=id;renderCollect()};
 let run=null,B=null;
 window.startChapter=function(){const ids=SV.form.filter(Boolean);if(!ids.length)return;const syn=synergy(ids);
   run={ch:CH,fight:0,syn,earned:0,heroes:SV.form.map((id,k)=>{if(!id)return null;const i=HI[id],h=HEROES[i],[hp,atk,st]=heroStats(id),mh=Math.round(hp*(1+syn.hp));
-    return{side:'h',i,id,arch:h[4],name:h[2],h,star:st,pm:PM(st),ps:PASSIVE[id],row:k,lane:.5,maxhp:mh,hp:mh,atk:Math.round(atk*(1+syn.atk)),spd:SPD[h[4]]+({N:0,R:.2,SR:.4,SSR:.6,UR:.8})[h[3]],en:0,blk:0,buff:0,weak:0,vuln:0,stun:0,cnt:0}}).filter(Boolean)};
+    return{side:'h',i,id,arch:h[4],name:h[2],h,star:st,pm:PM(st),ps:PASSIVE[id],row:k>>1,lane:k&1,maxhp:mh,hp:mh,atk:Math.round(atk*(1+syn.atk)),spd:SPD[h[4]]+({N:0,R:.2,SR:.4,SSR:.6,UR:.8})[h[3]],en:0,blk:0,buff:0,weak:0,vuln:0,stun:0,cnt:0}}).filter(Boolean)};
   show('battle');$('endP').classList.remove('on');startFight()};
 function startFight(){const C=CHS[run.ch],sc=CHSCALE(run.ch),W=WAVES[run.fight];
   B={turn:1,ptr:{h:0,e:0},side:'h',ultQ:[],over:false,summoned:false,teamAtk:0,
@@ -378,8 +378,8 @@ async function battleStart(){const H=aliveH();
     if(p.t==='startBlk'){H.forEach(x=>addBlk(null,x,0,Math.round(x.maxhp*p.v*m)));num(u,p.n,'ps')}
     if(p.t==='charm'){const L=aliveE().filter(f=>!f.boss).sort(()=>Math.random()-.5).slice(0,Math.min(3,Math.floor(m)));L.forEach(f=>{f.stun=1;const c=ctr(f);playFx(A.dfx.stun,c.x,c.y-sprH(f)*.55,1,700)});num(u,p.n,'ps')}
   }upd();await sleep(500)}
-function posOf(u){return u.side==='h'?{x:HX[u.row],y:HY}:{x:EX[u.row],y:LY[0]+(LY[1]-LY[0])*u.lane}}
-function sprH(u){return u.side==='h'?(u.arch==='tank'?150:138):Math.round(u.h*.82)}
+function posOf(u){return{x:(u.side==='h'?HX:EX)[u.row]+(u.side==='h'?-1:1)*(u.lane*28-14),y:LY[0]+(LY[1]-LY[0])*u.lane}}
+function sprH(u){return u.side==='h'?(u.arch==='tank'?142:130):Math.round(u.h*.8)}
 function render(){let h='';
   [0,1,2].forEach(r=>{h+=`<div class="rowlab" style="left:${HX[r]}px">${ROWN[r]}</div><div class="rowlab" style="left:${EX[r]}px">${ROWN[r]}</div>`});
   run.heroes.forEach((u,k)=>{const p=posOf(u);h+=`<div class="unit hero${u.hp<=0?' dead':''}" id="u_h${k}" style="left:${p.x}px;top:${p.y}px;z-index:${p.y|0}"><div class="lab"><div class="st" id="s_h${k}"></div>${u.name}</div><div class="hp"><i id="hp_h${k}"></i></div><div class="en"><i id="en_h${k}"></i></div><img class="sp" src="${A.hero[u.id].spr}" style="height:${sprH(u)}px"></div>`});
@@ -479,7 +479,7 @@ async function heroAct(u,useUlt){
   else{const a=u.arch,k=mode-1;
     if(a==='archer'&&k===0){for(let i=0;i<3;i++){const L=fm.filter(t=>t.hp>0);if(!L.length)break;await strike(lowest(L),.7)}}
     else if(a==='archer'||(a==='mage'&&k===0)||(a==='tank'&&k===1)){const row=fr;const cx=row.reduce((s,t)=>s+posOf(t).x,0)/row.length,cy=row.reduce((s,t)=>s+ctr(t).y,0)/row.length;
-      if(a==='tank')await moveTo(u,cx-150,HY);
+      if(a==='tank')await moveTo(u,cx-150,cy+sprH(u)*.5);
       await playFx(F.aoe||F.hit,cx,cy,.95,520);row.forEach(t=>{dealDmg(u,t,a==='mage'?.9:.8,{fx:false});if(a==='mage')t.weak=2});
       if(a==='tank'){const t=row.find(t=>!t.boss&&t.hp>0);if(t){t.stun=1;const c=ctr(t);playFx(A.dfx.stun,c.x,c.y-sprH(t)*.55,1,600);num(t,'點穴','blk')}await moveBack(u)}}
     else if(a==='mage'){await strike(lowest(E),1.9)}
@@ -497,7 +497,7 @@ async function foeAct(f){const me=el(f);me.classList.add('act');f.cnt++;
     aliveH().forEach(t=>{const c=ctr(t);playFx(A.dfx.ehit,c.x,c.y,1.2,450);dealDmg(f,t,1.15,{fx:false})});await sleep(500);me.classList.remove('act');return}
   gainEn(f,f.boss?30:25);
   const fr=front(H);
-  if(f.smash&&f.cnt%3===0){num(f,'橫掃','blk');const cx=fr.reduce((s,t)=>s+posOf(t).x,0)/fr.length;await moveTo(f,cx+150,HY);
+  if(f.smash&&f.cnt%3===0){num(f,'橫掃','blk');const cx=fr.reduce((s,t)=>s+posOf(t).x,0)/fr.length,cyy=fr.reduce((s,t)=>s+posOf(t).y,0)/fr.length;await moveTo(f,cx+150,cyy);
     fr.forEach(t=>{const c=ctr(t);playFx(A.dfx.ehit,c.x,c.y,1.1,420);dealDmg(f,t,.85,{fx:false})});await sleep(200);await moveBack(f)}
   else if(f.ranged){const t=lowest(H);const c=ctr(t),p=ctr(f);await fly({src:A.flash,w:30,h:30,n:1},{x:p.x-30,y:p.y},c,300);dealDmg(f,t,1)}
   else{const t=fr[Math.random()*fr.length|0];const c=posOf(t);await moveTo(f,c.x+115,c.y);dealDmg(f,t,1);await sleep(180);await moveBack(f)}
